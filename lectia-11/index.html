@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lecția 11 - Internet și Serviciul World Wide Web (WWW)</title>
+<meta name="claude:search" content="Pagină de lecție în limba română despre Internet și serviciul World Wide Web: hipertext, URI și URL, HTML, browser, pagina web, motoare de căutare și salvarea paginilor. Studentul parcurge 12 pași cu explicații, linkuri și întrebări grilă cu verificare imediată. Arată ca o fișă de laborator cu o fereastră de browser care descompune o adresă URL.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@600;700&family=Red+Hat+Text:wght@400;500;600&family=Red+Hat+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+/* VOICE: calm lab sheet for students, exact and friendly
+   IDEA: the lesson is read through the thing it explains: a browser showing a hypertext page
+   PICTURE: browser window, its address taken apart into protocol, domain, path, above a real page of links
+   COLOUR and TYPE: oxford blue band, paper white, magenta for the registered domain and answers; Red Hat Display + Text, Mono only for URLs and code
+   LAYOUT: blue title band with browser, sticky step row, steps as a ruled document with hanging numerals */
+:root{color-scheme:light dark;--bg:light-dark(#fbfcfe,#081128);--ink:light-dark(#0b1630,#e7ecf8);--mute:light-dark(#4a5677,#a6b1cf);--line:light-dark(#dfe4ef,#1f2d55);--blue:#0b1f4b;--mag:light-dark(#d10f58,#ff5c96);--link:light-dark(#1a3fd1,#9db6ff);--ok:light-dark(#0d6e43,#58d6a0);--bad:light-dark(#b0123f,#ff86a9);--soft:light-dark(#f0f3fb,#0f1c42)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:76px;scroll-behavior:smooth;scrollbar-color:light-dark(#b8c1d8,#2c3d6e) transparent}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 "Red Hat Text",system-ui,sans-serif;overflow-x:clip}
+::selection{background:light-dark(#ffd2e2,#6b1838);color:inherit}
+h1,h2,h3{font-family:"Red Hat Display",system-ui,sans-serif;line-height:1.08;text-wrap:balance;margin:0;letter-spacing:-.01em}
+a{color:var(--link);text-underline-offset:.22em;text-decoration-thickness:1px}
+a:hover{text-decoration-thickness:2px}
+:focus-visible{outline:2.5px solid var(--mag);outline-offset:3px;border-radius:4px}
+code{font:500 .92em "Red Hat Mono",monospace;background:var(--soft);padding:.1em .35em;border-radius:4px;overflow-wrap:anywhere}
+/* title band */
+.top{background:var(--blue);color:#fff;padding:clamp(36px,6vw,88px) max(5vw,16px) clamp(40px,6vw,80px)}
+.top .wrap{max-width:1180px;margin:auto;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(28px,5vw,72px);align-items:center}
+h1{font-size:clamp(34px,4.8vw,54px);line-height:1.04}
+.lead{color:#c9d3ef;max-width:48ch;margin:20px 0 0;font-size:18px}
+.score{margin:28px 0 0;color:#c9d3ef;font-size:15.5px;font-variant-numeric:tabular-nums}
+.score b{font:700 28px "Red Hat Display",system-ui,sans-serif;color:#fff;margin-right:8px}
+/* browser picture */
+.win{margin:0;background:#fff;color:#0b1630;border-radius:12px;box-shadow:0 2px 4px #0003,0 28px 56px -18px #000b;overflow:hidden}
+.tabs{display:flex;align-items:end;gap:8px;padding:10px 12px 0;background:#d9dfec}
+.dots{display:flex;gap:7px;padding:0 6px 12px}.dots i{width:11px;height:11px;border-radius:50%;background:#ff5f57}.dots i+i{background:#febc2e}.dots i+i+i{background:#28c840}
+.tab{background:#f2f4f9;border-radius:9px 9px 0 0;padding:7px 16px 8px;font:600 13px "Red Hat Text",system-ui,sans-serif;color:#0b1630;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bar{background:#f2f4f9;padding:8px 12px;border-bottom:1px solid #dfe4ef}
+.addr{background:#fff;border:1px solid #dfe4ef;border-radius:999px;padding:6px 14px;font:500 13px "Red Hat Mono",monospace;color:#4a5677;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.url{padding:26px 16px 6px;display:flex;flex-wrap:wrap;justify-content:center;gap:10px 4px;font:500 clamp(14px,1.9vw,19px) "Red Hat Mono",monospace}
+.url span{display:flex;flex-direction:column;align-items:center;gap:8px}
+.url em{font-style:normal;padding:6px 9px;border-radius:6px}
+.url small{font:600 12px/1.2 "Red Hat Text",sans-serif;text-align:center;max-width:11ch}
+.p em{background:#ffe3ed}.p small{color:#a50f45}
+.s em{background:#e8edfb}.s small{color:#4a5677}
+.d em{background:#d10f58;color:#fff}.d small{color:#a50f45}
+.t em{background:#ddf3e8}.t small{color:#0d6e43}
+.c em{background:#fff1c9}.c small{color:#7a4f00}
+.page{padding:18px 22px 24px;border-top:1px dashed #dfe4ef;margin-top:18px;font-size:14.5px;line-height:1.55}
+.page h3{font-size:19px;margin-bottom:6px}
+.page p{margin:0;color:#2a3553}.page a{color:#1a3fd1}
+/* step row */
+.nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:saturate(1.4) blur(10px);border-bottom:1px solid var(--line)}
+.nav .scroll{display:flex;gap:2px;max-width:1180px;margin:auto;padding:6px max(5vw,16px);overflow-x:auto;scrollbar-width:none}
+.nav .scroll::-webkit-scrollbar{display:none}
+.nav a{flex:none;text-decoration:none;color:var(--mute);font-weight:600;font-size:14.5px;padding:0 12px;border-radius:8px;min-height:44px;display:flex;align-items:center;gap:6px}
+.nav a:hover{background:var(--soft);color:var(--ink)}
+.nav a.done{color:var(--ok)}
+.nav a.done::after{content:"";width:13px;height:13px;background:currentColor;-webkit-mask:var(--tick) center/contain no-repeat;mask:var(--tick) center/contain no-repeat}
+:root{--tick:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3 8.5l3.2 3L13 4.5' fill='none' stroke='%23000' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");--out:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M4 2h6v6M10 2L2.5 9.5' fill='none' stroke='%23000' stroke-width='1.6' stroke-linecap='round'/%3E%3C/svg%3E")}
+@media(max-width:900px){.nav{position:static;backdrop-filter:none}}
+/* steps */
+main{max-width:860px;margin:auto;padding:clamp(16px,3vw,32px) max(5vw,16px) 72px}
+.step{display:grid;grid-template-columns:76px minmax(0,1fr);column-gap:8px;padding:clamp(36px,5vw,56px) 0;border-top:1px solid var(--line)}
+.step:first-child{border-top:0}
+.step>*{grid-column:2}
+.step header{display:contents}
+.num{grid-column:1;grid-row:1/span 30;font:700 44px/1 "Red Hat Display",system-ui,sans-serif;color:var(--mag);font-variant-numeric:tabular-nums;letter-spacing:-.03em;padding-top:2px}
+.step h2{grid-column:2;font-size:clamp(24px,2.8vw,31px);margin-bottom:16px}
+.step p{margin:0 0 14px;max-width:66ch}
+dfn,strong{font-style:normal;font-weight:600}
+.goals{margin:0;padding-left:1.3em}.goals li{margin:6px 0;padding-left:4px}.goals li::marker{color:var(--mag);font-weight:700}
+.more{display:flex;flex-wrap:wrap;gap:4px 22px;margin:4px 0 0;font-weight:600;font-size:16px}
+.more a{display:inline-flex;align-items:center;gap:6px;min-height:44px}
+.more a::after{content:"";width:12px;height:12px;flex:none;background:currentColor;-webkit-mask:var(--out) center/contain no-repeat;mask:var(--out) center/contain no-repeat}
+.q{margin-top:24px;background:var(--soft);border-radius:14px;padding:clamp(18px,3vw,26px)}
+.q h3{font-size:17px;margin-bottom:14px;color:var(--mute)}
+.q fieldset{border:0;margin:0;padding:0}.q fieldset+fieldset{margin-top:22px;padding-top:20px;border-top:1px solid var(--line)}
+.q legend{font-weight:600;margin-bottom:12px;padding:0}
+.opts{display:grid;gap:8px}
+.opts label{display:flex;gap:12px;align-items:center;min-height:48px;padding:10px 16px;background:var(--bg);border:1.5px solid var(--line);border-radius:10px;cursor:pointer;transition:border-color .15s}
+.opts label:hover{border-color:light-dark(#9aa6c4,#3d5089)}
+.opts input{width:20px;height:20px;accent-color:var(--blue);flex:none;margin:0}
+.opts label:has(input:focus-visible){outline:2.5px solid var(--mag);outline-offset:2px}
+.opts input:focus-visible{outline:0}
+.opts label.ok{border-color:var(--ok);background:light-dark(#e7f6ee,#0c2b22)}
+.opts label.no{border-color:var(--bad);background:light-dark(#fdedf2,#351325)}
+.fb{margin:10px 0 0;font-weight:500}.fb:empty{display:none}
+.fb.ok{color:var(--ok)}.fb.no{color:var(--bad)}
+.task{border:1px solid var(--line);border-radius:14px;padding:18px 22px;margin-top:8px}
+.task p:last-child{margin:0}
+ol.do{margin:4px 0 0;padding-left:1.3em}ol.do li{margin:6px 0;padding-left:4px}
+kbd{font:500 .85em "Red Hat Mono",monospace;border:1px solid var(--line);border-bottom-width:2px;border-radius:5px;padding:.05em .4em}
+.code{position:relative;margin-top:18px}
+pre{margin:0;background:#0b1630;color:#e7ecf8;border-radius:14px;padding:22px 20px;font:500 14px/1.6 "Red Hat Mono",monospace;overflow-x:auto;scrollbar-color:#2c3d6e transparent}
+pre::selection,pre ::selection{background:#6b1838}
+.copy{position:absolute;top:10px;right:10px;font:600 13.5px "Red Hat Text",system-ui,sans-serif;border:1px solid #ffffff30;border-radius:8px;padding:0 14px;min-height:38px;background:#ffffff14;color:#fff;cursor:pointer}
+.copy:hover{background:#ffffff26}
+table{border-collapse:collapse;width:100%;margin:6px 0 18px;font-size:15.5px}
+th,td{text-align:left;padding:10px 12px 10px 0;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:600;color:var(--mute);font-size:14px}
+td:nth-child(2){white-space:nowrap}
+footer{max-width:860px;margin:auto;color:var(--mute);font-size:14px;padding:28px max(5vw,16px) 48px;border-top:1px solid var(--line)}
+@media(max-width:760px){.top .wrap{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){
+  .step{grid-template-columns:minmax(0,1fr)}.step>*,.step h2{grid-column:1}
+  .num{grid-row:auto;font-size:32px;margin-bottom:6px}
+  table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:12px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:7.5em;text-align:start;white-space:normal}.stack td::before{content:attr(data-l);float:inline-start;width:7em;margin-inline-start:-7.5em;color:var(--mute);font-size:13px}
+  .copy{position:static;margin-bottom:8px;border-color:var(--line);background:var(--soft);color:var(--ink)}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.opts label{transition:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <div>
+      <h1>Internet și serviciul World Wide Web</h1>
+      <p class="lead">Ce este WWW, cum se citește o adresă URL, ce face limbajul HTML și cum lucrează un browser și un motor de căutare. Parcurge pașii în ordine; la fiecare întrebare afli imediat dacă ai răspuns corect.</p>
+      <p class="score" aria-live="polite"><b id="sc">0 / 0</b>răspunsuri corecte până acum</p>
+    </div>
+    <figure class="win" aria-label="Fereastră de browser care arată adresa https://ro.wikipedia.org/wiki/World_Wide_Web împărțită în protocol, subdomeniu, domeniu înregistrat, domeniu de top și cale">
+      <div class="tabs"><div class="dots"><i></i><i></i><i></i></div><div class="tab">Lecția 11 · World Wide Web</div></div>
+      <div class="bar"><div class="addr">https://ro.wikipedia.org/wiki/World_Wide_Web</div></div>
+      <div class="url">
+        <span class="p"><em>https://</em><small>protocol</small></span>
+        <span class="s"><em>ro.</em><small>sub&shy;domeniu</small></span>
+        <span class="d"><em>wikipedia</em><small>domeniu înregistrat</small></span>
+        <span class="t"><em>.org</em><small>domeniu de top</small></span>
+        <span class="c"><em>/wiki/World_Wide_Web</em><small>calea fișierului</small></span>
+      </div>
+      <div class="page"><h3>World Wide Web</h3><p>Sistem de <a href="#pasul-1">documente hipertext</a> legate prin <a href="#pasul-1">hiperlegături</a> și accesate prin <a href="#pasul-4">browser</a> în rețeaua Internet.</p></div>
+    </figure>
+  </div>
+</header>
+
+<nav class="nav" aria-label="Pașii lecției"><div class="scroll" id="nav"></div></nav>
+
+<main id="steps">
+  <article class="step" id="introducere"><header><h2>Ce vei învăța</h2></header>
+    <p>Astăzi învățăm despre unul dintre serviciile oferite de Internet: serviciul de căutare și prezentare a informațiilor <strong>World Wide Web</strong> (prescurtat <strong>WWW</strong>).</p>
+    <ol class="goals"><li>Înțelegerea serviciului World Wide Web.</li><li>Definirea noțiunilor Uniform Resource Identifier (URI) și Uniform Resource Locator (URL).</li><li>Familiarizarea cu funcțiile unui browser pentru navigarea pe Internet.</li><li>Explorarea limbajului HTML.</li></ol>
+  </article>
+
+  <article class="step" id="pasul-1"><header><span class="num">1</span><h2>Serviciul World Wide Web</h2></header>
+    <p>Informațiile stocate în rețeaua Internet se găsesc ca <dfn>documente hipertext</dfn> (numite și <strong>pagini web</strong>). Cuvintele și frazele dintr-un document hipertext pe care se poate da clic pentru a ajunge la alt document se numesc <dfn>hiperlegături</dfn> (hiperlinkuri).</p>
+    <p>Serviciul <strong>World Wide Web</strong>, abreviat <strong>WWW</strong> sau <strong>web</strong>, reprezintă totalitatea site-urilor, documentelor și informațiilor de tip hipertext legate între ele, care pot fi accesate prin rețeaua mondială Internet.</p>
+    <div class="more"><a href="https://ro.wikipedia.org/wiki/World_Wide_Web">World Wide Web pe Wikipedia</a></div>
+    <div class="q" data-q='[{"t":"Care dintre afirmații este adevărată?","o":["Un server are o singură adresă web","Un server are două adrese web","Un server poate avea mai mult de două adrese web"],"a":2,"e":"Pe același server pot fi găzduite multe site-uri, fiecare cu adresa lui."}]'></div>
+  </article>
+
+  <article class="step" id="pasul-2"><header><span class="num">2</span><h2>URI, URL și URN</h2></header>
+    <p>Pentru a ne referi la o resursă din Internet folosim termenul generic <dfn>URI</dfn> (<strong>U</strong>niform <strong>R</strong>esource <strong>I</strong>dentifier). Un URI precizează fie o <em>locație</em>, caz în care vorbim de un <dfn>URL</dfn> (Uniform Resource Locator), fie un <em>nume</em>, caz în care avem un <dfn>URN</dfn> (Uniform Resource Name).</p>
+    <p>Protocolul folosit pentru transmiterea datelor între server și client se numește <dfn>HTTP</dfn> (HyperText Transfer Protocol); varianta securizată este HTTPS. Adresa unui document web se numește <strong>adresă URL</strong> și are trei părți: numele protocolului, numele gazdei și calea fișierului. Privește fereastra de browser din partea de sus a paginii:</p>
+    <table class="stack"><thead><tr><th>Parte</th><th>În exemplu</th><th>Ce înseamnă</th></tr></thead><tbody>
+      <tr><td>Protocol</td><td><code>https://</code></td><td>Regulile după care browserul și serverul schimbă date.</td></tr>
+      <tr><td>Nume gazdă</td><td><code>ro.wikipedia.org</code></td><td>Serverul: subdomeniul <code>ro</code>, domeniul înregistrat <code>wikipedia</code> și domeniul de top <code>.org</code>.</td></tr>
+      <tr><td>Calea fișierului</td><td><code>/wiki/World_Wide_Web</code></td><td>Documentul cerut de pe acel server.</td></tr>
+    </tbody></table>
+    <div class="more"><a href="https://ro.wikipedia.org/wiki/Uniform_Resource_Locator">URL pe Wikipedia</a></div>
+    <div class="q" data-q='[{"t":"În adresa https://ro.wikipedia.org/wiki/World_Wide_Web, ce semnificație are „wikipedia”?","o":["Numele domeniului de top","Tipul serverului","Numele de domeniu înregistrat"],"a":2,"e":"Domeniul de top este .org; wikipedia este numele înregistrat sub acest domeniu."}]'></div>
+  </article>
+
+  <article class="step" id="pasul-3"><header><span class="num">3</span><h2>Limbajul HTML</h2></header>
+    <p>În serviciul WWW informația este prezentată sub formă de pagini web. Structura documentelor hipertext este definită cu un limbaj numit <dfn>HTML</dfn> (HyperText Markup Language). Creatorii de pagini web îl folosesc pentru a adăuga texte, hiperlinkuri, imagini, videoclipuri, sunete și animații.</p>
+    <p>HTML lucrează cu <strong>etichete</strong> (tag-uri) scrise între paranteze unghiulare. Majoritatea vin în pereche: <code>&lt;body&gt;</code> deschide secțiunea, <code>&lt;/body&gt;</code> o închide.</p>
+    <div class="more"><a href="https://www.w3schools.com/html/">Tutorial HTML (W3Schools)</a><a href="https://ro.wikipedia.org/wiki/HTML">HTML pe Wikipedia</a></div>
+    <div class="q" data-q='[{"t":"Cu ce extensie trebuie salvat un fișier în care am utilizat limbajul HTML?","o":["Cu extensia DOC","Cu extensia TXT","Cu extensia HTML"],"a":2,"e":"Fișierul .html (sau .htm) este recunoscut de browser ca pagină web."}]'></div>
+  </article>
+
+  <article class="step" id="pasul-4"><header><span class="num">4</span><h2>Browserul de Internet</h2></header>
+    <p><dfn>Browserul</dfn> este programul cu ajutorul căruia „navigăm” pe web: vizualizăm documente aflate pe diferite calculatoare conectate prin Internet la rețeaua World Wide Web. Exemple: Google Chrome, Mozilla Firefox, Microsoft Edge, Safari.</p>
+    <p>Elemente specifice unui browser: bara de adrese, butoanele Înapoi / Înainte / Reîncarcă, filele (tab-urile), marcajele (bookmarks), istoricul și descărcările.</p>
+    <div class="more"><a href="https://ro.wikipedia.org/wiki/Browser">Browser pe Wikipedia</a></div>
+    <div class="q" data-q='[{"t":"Care este funcția de bază a unui browser?","o":["De a afișa pagini create cu limbajul HTML","De a crea pagini utilizând limbajul HTML","De a corecta pagini create cu limbajul HTML"],"a":0,"e":"Browserul interpretează codul HTML și îl afișează ca pagină."}]'></div>
+  </article>
+
+  <article class="step" id="pasul-5"><header><span class="num">5</span><h2>Pagina web</h2></header>
+    <p>O <dfn>pagină web</dfn> este un document accesibil prin WWW care conține texte, imagini, sunete și animații, toate aranjate sub formă de hipertext. Fizic, pagina web este un fișier text stocat pe un calculator conectat permanent la Internet, numit <strong>server web</strong>. Mai multe pagini legate între ele formează un <strong>site web</strong>.</p>
+    <div class="more"><a href="https://ro.wikipedia.org/wiki/Pagin%C4%83_web">Pagină web pe Wikipedia</a></div>
+    <div class="q" data-q='[{"t":"O pagină web poate conține hiperlinkuri?","o":["Da","Nu"],"a":0,"e":"Hiperlinkurile sunt chiar esența hipertextului."}]'></div>
+  </article>
+
+  <article class="step" id="pasul-6"><header><span class="num">6</span><h2>Exercițiu: prima ta pagină web</h2></header>
+    <div class="task"><ol class="do">
+      <li>Deschide <strong>Notepad</strong> (sau orice editor de text).</li>
+      <li>Copiază codul de mai jos și înlocuiește textele cu ale tale.</li>
+      <li>Salvează fișierul ca <code>pagina.html</code> (la „Save as type” alege <em>All files</em>, codare UTF-8).</li>
+      <li>Deschide fișierul cu dublu clic: se afișează în browser.</li>
+    </ol></div>
+    <div class="code"><button class="copy" type="button" data-for="html1">Copiază</button><pre id="html1">&lt;!DOCTYPE html&gt;
+&lt;html lang="ro"&gt;
+&lt;head&gt;
+  &lt;meta charset="utf-8"&gt;
+  &lt;title&gt;Prima mea pagină&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;h1&gt;Salut! Mă numesc Ana.&lt;/h1&gt;
+  &lt;p&gt;Studiez la &lt;b&gt;Informatică economică&lt;/b&gt;.&lt;/p&gt;
+  &lt;ul&gt;
+    &lt;li&gt;Hobby 1&lt;/li&gt;
+    &lt;li&gt;Hobby 2&lt;/li&gt;
+  &lt;/ul&gt;
+  &lt;a href="https://ro.wikipedia.org/wiki/World_Wide_Web"&gt;Află despre WWW&lt;/a&gt;
+&lt;/body&gt;
+&lt;/html&gt;</pre></div>
+  </article>
+
+  <article class="step" id="pasul-7"><header><span class="num">7</span><h2>Motorul de căutare</h2></header>
+    <p>Un <dfn>motor de căutare</dfn> este un program care parcurge automat Internetul și stochează titlul, cuvintele cheie și, parțial, chiar conținutul paginilor web într-o bază de date. Când cauți o informație, motorul caută în această bază de date și, după anumite criterii de prioritate, afișează o listă de rezultate. Cuvântul folosit pentru regăsirea informației se numește <dfn>cuvânt cheie</dfn>.</p>
+    <p>Motoare de căutare cunoscute: Google, Bing, DuckDuckGo, Yahoo. Componentele principale ale unui motor de căutare sunt <strong>robotul (crawler / spider)</strong>, care parcurge paginile, <strong>indexul</strong>, în care sunt stocate, și <strong>programul de căutare</strong>, care găsește și ordonează rezultatele.</p>
+    <div class="more"><a href="https://ro.wikipedia.org/wiki/Motor_de_c%C4%83utare">Motor de căutare pe Wikipedia</a></div>
+    <div class="q" data-q='[{"t":"Care este numărul principalelor componente ale unui motor de căutare?","o":["2","3","4"],"a":1,"e":"Robotul (crawler), indexul și programul de căutare."}]'></div>
+  </article>
+
+  <article class="step" id="pasul-8"><header><span class="num">8</span><h2>Salvarea unei pagini web</h2></header>
+    <p>O pagină web poate fi salvată în mai multe moduri: completă (cu imagini și stiluri), doar codul HTML sau doar textul.</p>
+    <div class="task"><p><strong>Exercițiu.</strong> Deschide <a href="https://ro.wikipedia.org/wiki/Internet">pagina Internet de pe Wikipedia</a> și salveaz-o complet:</p><ol class="do">
+      <li><strong>Chrome / Edge:</strong> clic dreapta în pagină → <em>Save as…</em> (sau <kbd>Ctrl</kbd>+<kbd>S</kbd>) → la tip alege <em>Webpage, Complete</em>.</li>
+      <li><strong>Firefox:</strong> meniul principal (cele trei linii, dreapta sus) → <em>Save Page As…</em> (sau <kbd>Ctrl</kbd>+<kbd>S</kbd>) → <em>Web Page, complete</em>.</li>
+      <li>Observă ce s-a salvat: un fișier <code>.html</code> și un folder cu imaginile și stilurile paginii.</li>
+    </ol></div>
+  </article>
+
+  <article class="step" id="pasul-9"><header><span class="num">9</span><h2>Exerciții recapitulative</h2></header>
+    <div class="q" data-q='[{"t":"În HTML, care element închide eticheta BODY?","o":["&amp;lt;/html&amp;gt;","&amp;lt;/head&amp;gt;","&amp;lt;/body&amp;gt;"],"a":2,"e":"Eticheta de închidere are același nume, precedat de „/”."},{"t":"Paginile web pot fi grupate în cadrul unui site web?","o":["Da","Nu"],"a":0,"e":"Un site web este un grup de pagini legate între ele."},{"t":"Cum se numesc cuvintele utilizate într-un motor de căutare pentru regăsirea informației?","o":["Cuvinte comune","Cuvinte stricte","Cuvinte cheie"],"a":2,"e":"Cuvintele cheie descriu ce cauți."}]'></div>
+  </article>
+
+  <article class="step" id="pasul-10"><header><span class="num">10</span><h2>Creează un site web</h2></header>
+    <p>Folosind <a href="https://sites.google.com">Google Sites</a>, <a href="https://www.wix.com">Wix</a> sau <a href="https://www.imcreator.com">IM Creator</a>, creează un site care prezintă <strong>ideile tale</strong> despre importanța tehnologiilor informatice în societate. Explică de ce avem nevoie de tehnologii informatice pentru a ne descurca în viitor.</p>
+    <div class="task"><p>Site-ul are <strong>3 pagini</strong>, fără pagina de introducere. Publică-l și trimite link-ul conform indicațiilor de la seminar.</p></div>
+  </article>
+
+  <article class="step" id="pasul-11"><header><span class="num">11</span><h2>Întrebarea ta</h2></header>
+    <p>Pentru a exersa gândirea critică, notează o întrebare despre ceva ce nu ți-e clar din lecție și adu-o la seminar. Exemple: <em>Când a apărut Internetul pentru prima dată?</em> <em>Cine a inventat World Wide Web-ul?</em></p>
+  </article>
+
+  <article class="step" id="pasul-12"><header><span class="num">12</span><h2>Realizează un video</h2></header>
+    <p>Filmează un video de <strong>maximum un minut</strong> în care explici conceptul de <strong>adresă IP</strong>. Încarcă-l pe un drive sau pe YouTube (nelistat) și trimite link-ul conform indicațiilor de la seminar.</p>
+  </article>
+</main>
+<footer>Informatică economică · Lecția 11 · material de seminar</footer>
+
+<script>
+{
+  const steps=[...document.querySelectorAll('.step')];
+  const nav=document.getElementById('nav');
+  nav.innerHTML=steps.map(s=>`<a href="#${s.id}" data-s="${s.id}">${s.id==='introducere'?'Început':'Pasul '+s.querySelector('.num').textContent}</a>`).join('');
+  let n=0,total=0;const ok=new Set();
+  const sc=document.getElementById('sc');
+  const upd=()=>{sc.textContent=ok.size+' / '+total;
+    for(const s of steps){const qs=s.querySelectorAll('fieldset').length;const a=nav.querySelector(`[data-s="${s.id}"]`);a.classList.toggle('done',qs>0&&[...s.querySelectorAll('fieldset')].every(f=>ok.has(f.dataset.k)))}};
+  for(const box of document.querySelectorAll('.q')){
+    const qs=JSON.parse(box.dataset.q);
+    box.innerHTML='<h3>Verifică-te</h3>'+qs.map(q=>{const k='q'+(n++);total++;
+      return `<fieldset data-k="${k}" data-a="${q.a}" data-e="${q.e}"><legend>${q.t}</legend><div class="opts">${q.o.map((o,i)=>`<label><input type="radio" name="${k}" value="${i}">${o}</label>`).join('')}</div><p class="fb" aria-live="polite"></p></fieldset>`}).join('');
+  }
+  document.addEventListener('change',e=>{
+    const f=e.target.closest('fieldset');if(!f)return;
+    const right=+e.target.value===+f.dataset.a;
+    f.querySelectorAll('label').forEach(l=>l.classList.remove('ok','no'));
+    e.target.closest('label').classList.add(right?'ok':'no');
+    const fb=f.querySelector('.fb');fb.className='fb '+(right?'ok':'no');
+    fb.textContent=right?'Corect. '+f.dataset.e:'Nu chiar. Mai încearcă.';
+    right?ok.add(f.dataset.k):ok.delete(f.dataset.k);upd();
+  });
+  document.addEventListener('click',async e=>{
+    const b=e.target.closest('.copy');if(!b)return;
+    try{await navigator.clipboard.writeText(document.getElementById(b.dataset.for).textContent);b.textContent='Copiat'}catch{b.textContent='Selectează și copiază manual'}
+    setTimeout(()=>b.textContent='Copiază',2000);
+  });
+  upd();
+}
+</script>
+</body>
+</html>
