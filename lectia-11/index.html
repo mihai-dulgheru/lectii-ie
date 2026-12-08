@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Lecția 11 - Internet și Serviciul World Wide Web (WWW)</title>
 <meta name="claude:search" content="Pagină de lecție în limba română despre Internet și serviciul World Wide Web: hipertext, URI și URL, HTML, browser, pagina web, motoare de căutare și salvarea paginilor. Studentul parcurge 11 pași cu explicații, linkuri și întrebări grilă cu verificare imediată. Arată ca o fișă de laborator cu o fereastră de browser care descompune o adresă URL.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230b1f4b'/%3E%3Ccircle cx='16' cy='16' r='9' fill='none' stroke='%23fff' stroke-width='2'/%3E%3Cellipse cx='16' cy='16' rx='4' ry='9' fill='none' stroke='%23fff' stroke-width='2'/%3E%3Cpath d='M7 16h18' stroke='%23ff5c96' stroke-width='2'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@600;700&family=Red+Hat+Text:wght@400;500;600&family=Red+Hat+Mono:wght@500&display=swap" rel="stylesheet">
 <style>
@@ -30,6 +31,7 @@ code{font:500 .92em "Red Hat Mono",monospace;background:var(--soft);padding:.1em
 h1{font-size:clamp(34px,4.8vw,54px);line-height:1.04}
 .lead{color:#c9d3ef;max-width:48ch;margin:20px 0 0;font-size:18px}
 .score{margin:28px 0 0;color:#c9d3ef;font-size:15.5px;font-variant-numeric:tabular-nums}
+.score button{margin-left:10px;font:600 14.5px "Red Hat Text",system-ui,sans-serif;color:#fff;background:none;border:1px solid #ffffff40;border-radius:8px;padding:0 14px;min-height:40px;cursor:pointer}.score button:hover{background:#ffffff1a}
 .score b{font:700 28px "Red Hat Display",system-ui,sans-serif;color:#fff;margin-right:8px}
 /* browser picture */
 .win{margin:0;background:#fff;color:#0b1630;border-radius:12px;box-shadow:0 2px 4px #0003,0 28px 56px -18px #000b;overflow:hidden}
@@ -41,7 +43,7 @@ h1{font-size:clamp(34px,4.8vw,54px);line-height:1.04}
 .url{padding:26px 16px 6px;display:flex;flex-wrap:wrap;justify-content:center;gap:10px 4px;font:500 clamp(14px,1.9vw,19px) "Red Hat Mono",monospace}
 .url span{display:flex;flex-direction:column;align-items:center;gap:8px}
 .url em{font-style:normal;padding:6px 9px;border-radius:6px}
-.url small{font:600 12px/1.2 "Red Hat Text",sans-serif;text-align:center;max-width:11ch}
+.url small{font:600 13px/1.2 "Red Hat Text",sans-serif;text-align:center;max-width:11ch}
 .p em{background:#ffe3ed}.p small{color:#a50f45}
 .s em{background:#e8edfb}.s small{color:#4a5677}
 .d em{background:#d10f58;color:#fff}.d small{color:#a50f45}
@@ -57,6 +59,7 @@ h1{font-size:clamp(34px,4.8vw,54px);line-height:1.04}
 .nav a{flex:none;text-decoration:none;color:var(--mute);font-weight:600;font-size:14.5px;padding:0 12px;border-radius:8px;min-height:44px;display:flex;align-items:center;gap:6px}
 .nav a:hover{background:var(--soft);color:var(--ink)}
 .nav a.done{color:var(--ok)}
+.nav a[aria-current]{background:var(--soft);color:var(--ink)}
 .nav a.done::after{content:"";width:13px;height:13px;background:currentColor;-webkit-mask:var(--tick) center/contain no-repeat;mask:var(--tick) center/contain no-repeat}
 :root{--tick:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3 8.5l3.2 3L13 4.5' fill='none' stroke='%23000' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");--out:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M4 2h6v6M10 2L2.5 9.5' fill='none' stroke='%23000' stroke-width='1.6' stroke-linecap='round'/%3E%3C/svg%3E")}
 @media(max-width:900px){.nav{position:static;backdrop-filter:none}}
@@ -93,7 +96,7 @@ dfn,strong{font-style:normal;font-weight:600}
 ol.do{margin:4px 0 0;padding-left:1.3em}ol.do li{margin:6px 0;padding-left:4px}
 kbd{font:500 .85em "Red Hat Mono",monospace;border:1px solid var(--line);box-shadow:0 1px 0 var(--line);border-radius:5px;padding:.05em .4em}
 .code{position:relative;margin-top:18px}
-pre{margin:0;background:#0b1630;color:#e7ecf8;border-radius:14px;padding:22px 20px;font:500 14px/1.6 "Red Hat Mono",monospace;overflow-x:auto;scrollbar-color:#2c3d6e transparent}
+pre{margin:0;background:#0b1630;color:#e7ecf8;border-radius:14px;padding:22px 20px;font:500 14px/1.6 "Red Hat Mono",monospace;overflow-x:auto;scrollbar-color:#2c3d6e transparent;border:1px solid light-dark(#0b1630,#22305a)}
 pre::selection,pre ::selection{background:#6b1838}
 .copy{position:absolute;top:10px;right:10px;font:600 13.5px "Red Hat Text",system-ui,sans-serif;border:1px solid #ffffff30;border-radius:8px;padding:0 14px;min-height:38px;background:#ffffff14;color:#fff;cursor:pointer}
 .copy:hover{background:#ffffff26}
@@ -119,7 +122,7 @@ footer{max-width:860px;margin:auto;color:var(--mute);font-size:14px;padding:28px
     <div>
       <h1>Internet și serviciul World Wide Web</h1>
       <p class="lead">Ce este WWW, cum se citește o adresă URL, ce face limbajul HTML și cum lucrează un browser și un motor de căutare. Parcurge pașii în ordine; la fiecare întrebare afli imediat dacă ai răspuns corect.</p>
-      <p class="score" aria-live="polite"><b id="sc">0 / 0</b>răspunsuri corecte până acum</p>
+      <p class="score"><span aria-live="polite"><b id="sc">0 / 0</b>răspunsuri corecte până acum</span> <button type="button" id="reset" hidden>Ia-o de la capăt</button></p>
     </div>
     <figure class="win" aria-label="Fereastră de browser care arată adresa https://ro.wikipedia.org/wiki/World_Wide_Web împărțită în protocol, subdomeniu, domeniu înregistrat, domeniu de top și cale">
       <div class="tabs"><div class="dots"><i></i><i></i><i></i></div><div class="tab">Lecția 11 · World Wide Web</div></div>
@@ -247,22 +250,43 @@ footer{max-width:860px;margin:auto;color:var(--mute);font-size:14px;padding:28px
   nav.innerHTML=steps.map(s=>`<a href="#${s.id}" data-s="${s.id}">${s.id==='introducere'?'Început':'Pasul '+s.querySelector('.num').textContent}</a>`).join('');
   let n=0,total=0;const ok=new Set();
   const sc=document.getElementById('sc');
-  const upd=()=>{sc.textContent=ok.size+' / '+total;
+  const upd=()=>{sc.textContent=ok.size+' / '+total;document.getElementById('reset').hidden=!Object.keys(saved).length;
     for(const s of steps){const qs=s.querySelectorAll('fieldset').length;const a=nav.querySelector(`[data-s="${s.id}"]`);a.classList.toggle('done',qs>0&&[...s.querySelectorAll('fieldset')].every(f=>ok.has(f.dataset.k)))}};
   for(const box of document.querySelectorAll('.q')){
     const qs=JSON.parse(box.dataset.q);
     box.innerHTML='<h3>Verifică-te</h3>'+qs.map(q=>{const k='q'+(n++);total++;
       return `<fieldset data-k="${k}" data-a="${q.a}" data-e="${q.e}"><legend>${q.t}</legend><div class="opts">${q.o.map((o,i)=>`<label><input type="radio" name="${k}" value="${i}">${o}</label>`).join('')}</div><p class="fb" aria-live="polite"></p></fieldset>`}).join('');
   }
-  document.addEventListener('change',e=>{
-    const f=e.target.closest('fieldset');if(!f)return;
-    const right=+e.target.value===+f.dataset.a;
+  const KEY='lectia11-raspunsuri';let saved={};
+  try{saved=JSON.parse(localStorage.getItem(KEY))||{}}catch{}
+  const mark=input=>{
+    const f=input.closest('fieldset');const right=+input.value===+f.dataset.a;
     f.querySelectorAll('label').forEach(l=>l.classList.remove('ok','no'));
-    e.target.closest('label').classList.add(right?'ok':'no');
+    input.closest('label').classList.add(right?'ok':'no');
     const fb=f.querySelector('.fb');fb.className='fb '+(right?'ok':'no');
     fb.textContent=right?'Corect. '+f.dataset.e:'Nu chiar. Mai încearcă.';
-    right?ok.add(f.dataset.k):ok.delete(f.dataset.k);upd();
+    right?ok.add(f.dataset.k):ok.delete(f.dataset.k);
+  };
+  for(const [k,v] of Object.entries(saved)){const i=document.querySelector(`input[name="${k}"][value="${v}"]`);if(i){i.checked=true;mark(i)}}
+  document.addEventListener('change',e=>{
+    if(!e.target.closest('fieldset'))return;
+    mark(e.target);saved[e.target.name]=e.target.value;
+    try{localStorage.setItem(KEY,JSON.stringify(saved))}catch{}
+    upd();
   });
+  document.getElementById('reset').addEventListener('click',()=>{
+    saved={};ok.clear();try{localStorage.removeItem(KEY)}catch{}
+    document.querySelectorAll('.opts input').forEach(i=>i.checked=false);
+    document.querySelectorAll('.opts label').forEach(l=>l.classList.remove('ok','no'));
+    document.querySelectorAll('.fb').forEach(p=>{p.textContent='';p.className='fb'});
+    upd();
+  });
+  const io=new IntersectionObserver(es=>{for(const en of es)if(en.isIntersecting){
+    nav.querySelectorAll('a').forEach(a=>a.removeAttribute('aria-current'));
+    const a=nav.querySelector(`[data-s="${en.target.id}"]`);a.setAttribute('aria-current','step');
+    nav.scrollTo({left:a.offsetLeft-nav.clientWidth/2+a.offsetWidth/2,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});
+  }},{rootMargin:'-30% 0px -60% 0px'});
+  steps.forEach(s=>io.observe(s));
   document.addEventListener('click',async e=>{
     const b=e.target.closest('.copy');if(!b)return;
     try{await navigator.clipboard.writeText(document.getElementById(b.dataset.for).textContent);b.textContent='Copiat'}catch{b.textContent='Selectează și copiază manual'}
