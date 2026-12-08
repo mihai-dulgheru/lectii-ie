@@ -87,9 +87,9 @@ dfn,strong{font-style:normal;font-weight:600}
 .goals{margin:0 0 14px;padding-left:1.3em;max-width:66ch}.goals li{margin:6px 0;padding-left:4px}.goals li::marker{color:var(--mag);font-weight:700}
 .more{display:flex;flex-wrap:wrap;gap:4px 22px;margin:4px 0 0;font-weight:600;font-size:16px}
 .more a{display:inline-block;padding:10px 0}
-.more a::after,a.ext::after{content:"";width:12px;height:12px;flex:none;background:currentColor;-webkit-mask:var(--out) center/contain no-repeat;mask:var(--out) center/contain no-repeat}
+.more a::after{content:"";width:12px;height:12px;flex:none;background:currentColor;-webkit-mask:var(--out) center/contain no-repeat;mask:var(--out) center/contain no-repeat}
 .more a::after{display:inline;content:"\2060";padding-left:18px;-webkit-mask-position:right center;mask-position:right center;-webkit-mask-size:12px;mask-size:12px}
-a.ext::after{display:inline-block;margin-left:4px}
+main a[href^="http"]:not(.more a)::after{content:"\2060";padding-left:16px;background:currentColor;-webkit-mask:var(--out) right center/11px no-repeat;mask:var(--out) right center/11px no-repeat}
 .q{margin-top:24px;background:var(--soft);border-radius:14px;padding:clamp(18px,3vw,26px)}
 .q h3{font-size:17px;margin-bottom:14px;color:var(--mute)}
 .q fieldset{border:0;margin:0;padding:0;min-inline-size:0}.q fieldset+fieldset{margin-top:22px;padding-top:20px;border-top:1px solid var(--line)}
@@ -206,7 +206,7 @@ footer{max-width:860px;margin:auto;color:var(--mute);font-size:14px;padding:28px
   </article>
 
   <article class="step" id="pasul-6"><header><span class="num">6</span><h2>Code.org pentru educație</h2></header>
-    <p>Rezolvă exercițiile de la 1 până la 10 din tutorialul <a class="ext" href="https://studio.code.org/s/frozen/lessons/1/levels/1">Code with Anna and Elsa</a> de pe Code.org. Programezi cu blocuri, iar personajele desenează pe gheață. Nu ai nevoie de cont.</p>
+    <p>Rezolvă exercițiile de la 1 până la 10 din tutorialul <a href="https://studio.code.org/s/frozen/lessons/1/levels/1">Code with Anna and Elsa</a> de pe Code.org. Programezi cu blocuri, iar personajele desenează pe gheață. Nu ai nevoie de cont.</p>
     <div class="q" data-q='[{"t":"Pentru exercițiul 3, care este valoarea numărului de grade din cadrul blocului TURN RIGHT BY …?","o":["90","100","120"],"a":0,"e":"La exercițiul 3 desenezi un pătrat, deci fiecare colț are 90 de grade."}]'></div>
   </article>
 
