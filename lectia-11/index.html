@@ -79,8 +79,8 @@ dfn,strong{font-style:normal;font-weight:600}
 .more a::after{content:"";width:12px;height:12px;flex:none;background:currentColor;-webkit-mask:var(--out) center/contain no-repeat;mask:var(--out) center/contain no-repeat}
 .q{margin-top:24px;background:var(--soft);border-radius:14px;padding:clamp(18px,3vw,26px)}
 .q h3{font-size:17px;margin-bottom:14px;color:var(--mute)}
-.q fieldset{border:0;margin:0;padding:0}.q fieldset+fieldset{margin-top:22px;padding-top:20px;border-top:1px solid var(--line)}
-.q legend{font-weight:600;margin-bottom:12px;padding:0}
+.q fieldset{border:0;margin:0;padding:0;min-inline-size:0}.q fieldset+fieldset{margin-top:22px;padding-top:20px;border-top:1px solid var(--line)}
+.q legend{font-weight:600;margin-bottom:12px;padding:0;overflow-wrap:anywhere}
 .opts{display:grid;gap:8px}
 .opts label{display:flex;gap:12px;align-items:center;min-height:48px;padding:10px 16px;background:var(--bg);border:1.5px solid var(--line);border-radius:10px;cursor:pointer;transition:border-color .15s}
 .opts label:hover{border-color:light-dark(#9aa6c4,#3d5089)}
@@ -289,8 +289,12 @@ footer{max-width:860px;margin:auto;color:var(--mute);font-size:14px;padding:28px
   steps.forEach(s=>io.observe(s));
   document.addEventListener('click',async e=>{
     const b=e.target.closest('.copy');if(!b)return;
-    try{await navigator.clipboard.writeText(document.getElementById(b.dataset.for).textContent);b.textContent='Copiat'}catch{b.textContent='Selectează și copiază manual'}
-    setTimeout(()=>b.textContent='Copiază',2000);
+    const pre=document.getElementById(b.dataset.for);
+    try{await navigator.clipboard.writeText(pre.textContent);b.textContent='Copiat'}
+    catch{const r=document.createRange();r.selectNodeContents(pre);const sel=getSelection();sel.removeAllRanges();sel.addRange(r);
+      let done=false;try{done=document.execCommand('copy')}catch{}
+      b.textContent=done?'Copiat':'Selectat: apasă Ctrl+C'}
+    setTimeout(()=>b.textContent='Copiază',2500);
   });
   upd();
 }
