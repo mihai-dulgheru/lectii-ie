@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lecția 12 - Drepturi de autor și Siguranța pe Internet</title>
+<meta name="claude:search" content="Pagină de lecție în limba română despre drepturile de autor și siguranța pe Internet: autor, copyright, licențe de utilizare, tipuri de programe (freeware, shareware, retail, domeniu public), citarea surselor și plagiatul, netichetă, agresiune pe Internet, date personale. Studentul parcurge 10 pași cu explicații, linkuri și întrebări grilă cu verificare imediată. Are o fereastră de browser care descompune o citare în autor, titlu, sursă, licență și data accesării.">
+<script>try{const t=localStorage.getItem('lectia12-tema');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t}catch{}</script>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230b1f4b'/%3E%3Ccircle cx='16' cy='16' r='9' fill='none' stroke='%23fff' stroke-width='2'/%3E%3Cellipse cx='16' cy='16' rx='4' ry='9' fill='none' stroke='%23fff' stroke-width='2'/%3E%3Cpath d='M7 16h18' stroke='%23ff5c96' stroke-width='2'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@600;700&family=Red+Hat+Text:wght@400;500;600&family=Red+Hat+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+/* VOICE: calm lab sheet for students, exact and friendly
+   IDEA: the lesson is read through the thing it teaches: a web page whose source is cited correctly
+   PICTURE: browser window on a Wikipedia article, its citation taken apart into author, title, source, licence, access date
+   COLOUR and TYPE: oxford blue band, paper white, magenta for the source and answers; Red Hat Display + Text, Mono only for URLs
+   LAYOUT: blue title band with browser, sticky step row, steps as a ruled document with hanging numerals */
+:root{color-scheme:light dark;--bg:light-dark(#fbfcfe,#081128);--ink:light-dark(#0b1630,#e7ecf8);--mute:light-dark(#4a5677,#a6b1cf);--line:light-dark(#dfe4ef,#1f2d55);--blue:#0b1f4b;--mag:light-dark(#d10f58,#ff5c96);--link:light-dark(#1a3fd1,#9db6ff);--ok:light-dark(#0d6e43,#58d6a0);--bad:light-dark(#b0123f,#ff86a9);--soft:light-dark(#f0f3fb,#0f1c42)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:76px;scroll-behavior:smooth;scrollbar-color:light-dark(#b8c1d8,#2c3d6e) transparent}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 "Red Hat Text",system-ui,sans-serif;overflow-x:clip}
+::selection{background:light-dark(#ffd2e2,#6b1838);color:inherit}
+h1,h2,h3{font-family:"Red Hat Display",system-ui,sans-serif;line-height:1.08;text-wrap:balance;margin:0;letter-spacing:-.01em}
+a{color:var(--link);text-underline-offset:.22em;text-decoration-thickness:1px}
+a:hover{text-decoration-thickness:2px}
+:focus-visible{outline:2.5px solid var(--mag);outline-offset:3px;border-radius:4px}
+code{font:500 .92em "Red Hat Mono",monospace;background:var(--soft);padding:.1em .35em;border-radius:4px;overflow-wrap:anywhere}
+/* title band */
+.top{background:var(--blue);color:#fff;padding:clamp(36px,6vw,88px) max(5vw,16px) clamp(40px,6vw,80px)}
+.top .wrap{max-width:1180px;margin:auto;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(28px,5vw,72px);align-items:center}
+h1{font-size:clamp(34px,4.8vw,54px);line-height:1.04}
+.lead{color:#c9d3ef;max-width:48ch;margin:20px 0 0;font-size:18px}
+.score{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;margin:28px 0 0;color:#c9d3ef;font-size:15.5px;font-variant-numeric:tabular-nums}
+.score button{font:600 14.5px "Red Hat Text",system-ui,sans-serif;color:#fff;background:none;border:1px solid #ffffff40;border-radius:8px;padding:0 14px;min-height:40px;cursor:pointer}.score button:hover{background:#ffffff1a}
+.score b{font:700 28px "Red Hat Display",system-ui,sans-serif;color:#fff;margin-right:8px}
+.bar-top{max-width:1180px;margin:calc(-1*clamp(12px,3vw,48px)) auto clamp(16px,2.5vw,28px);display:flex;justify-content:flex-end}
+.theme{display:flex;align-items:center;gap:8px;min-height:44px;padding:0 14px 0 12px;border:1px solid #ffffff38;border-radius:999px;background:#ffffff12;color:#fff;font:600 14.5px "Red Hat Text",system-ui,sans-serif;cursor:pointer}
+.theme:hover{background:#ffffff24}
+.theme svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.theme .i-moon{fill:currentColor;stroke:none}
+.theme[data-now=dark] .i-moon,.theme[data-now=light] .i-sun{display:none}
+/* browser picture */
+.win{margin:0;background:#fff;color:#0b1630;border-radius:12px;box-shadow:0 2px 4px #0003,0 28px 56px -18px #000b;overflow:hidden}
+.tabs{display:flex;align-items:end;gap:8px;padding:10px 12px 0;background:#d9dfec}
+.dots{display:flex;gap:7px;padding:0 6px 12px}.dots i{width:11px;height:11px;border-radius:50%;background:#ff5f57}.dots i+i{background:#febc2e}.dots i+i+i{background:#28c840}
+.tab{background:#f2f4f9;border-radius:9px 9px 0 0;padding:7px 16px 8px;font:600 13px "Red Hat Text",system-ui,sans-serif;color:#0b1630;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bar{background:#f2f4f9;padding:8px 12px;border-bottom:1px solid #dfe4ef}
+.addr{display:flex;align-items:center;gap:8px;background:#fff;border:1px solid #dfe4ef;border-radius:999px;padding:6px 14px;font:500 13px "Red Hat Mono",monospace;color:#4a5677;white-space:nowrap;overflow:hidden}
+.addr span{overflow:hidden;text-overflow:ellipsis}
+.addr svg{width:13px;height:13px;flex:none;fill:none;stroke:#0d6e43;stroke-width:2;stroke-linecap:round}
+.page{padding:18px 22px 8px;font-size:14.5px;line-height:1.55}
+.page .ph{font:700 19px/1.1 "Red Hat Display",system-ui,sans-serif;margin-bottom:6px;color:#0b1630}
+.page p{margin:0;color:#2a3553}.page a{color:#1a3fd1}
+.cite{padding:16px 16px 24px;margin-top:14px;border-top:1px dashed #dfe4ef}
+.cite .cap{margin:0 6px 14px;font:600 13px "Red Hat Text",system-ui,sans-serif;color:#4a5677}
+.chips{display:flex;flex-wrap:wrap;justify-content:center;gap:10px 4px;font:500 clamp(13.5px,1.6vw,16px) "Red Hat Text",system-ui,sans-serif}
+.chips span{display:flex;flex-direction:column;align-items:center;gap:8px}
+.chips em{font-style:normal;padding:6px 9px;border-radius:6px}
+.chips small{font:600 13px/1.2 "Red Hat Text",sans-serif;text-align:center;max-width:12ch}
+.p em{background:#ffe3ed}.p small{color:#a50f45}
+.s em{background:#e8edfb}.s small{color:#4a5677}
+.d em{background:#d10f58;color:#fff;font-family:"Red Hat Mono",monospace;overflow-wrap:anywhere}.d small{color:#a50f45}
+.t em{background:#ddf3e8}.t small{color:#0d6e43}
+.c em{background:#fff1c9}.c small{color:#7a4f00}
+/* step row */
+.nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:saturate(1.4) blur(10px);border-bottom:1px solid var(--line)}
+.nav .scroll{display:flex;gap:2px;max-width:1180px;margin:auto;padding:6px max(5vw,16px);overflow-x:auto;scrollbar-width:none}
+.nav .scroll::-webkit-scrollbar{display:none}
+.nav a{flex:none;text-decoration:none;color:var(--mute);font-weight:600;font-size:14.5px;padding:0 12px;border-radius:8px;min-height:44px;display:flex;align-items:center;gap:6px}
+.nav a:hover{background:var(--soft);color:var(--ink)}
+.nav a.done{color:var(--ok)}
+.nav a[aria-current]{background:var(--soft);color:var(--ink)}
+.nav a.done::after{content:"";width:13px;height:13px;background:currentColor;-webkit-mask:var(--tick) center/contain no-repeat;mask:var(--tick) center/contain no-repeat}
+:root{--tick:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3 8.5l3.2 3L13 4.5' fill='none' stroke='%23000' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");--out:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M4 2h6v6M10 2L2.5 9.5' fill='none' stroke='%23000' stroke-width='1.6' stroke-linecap='round'/%3E%3C/svg%3E")}
+@media(max-width:900px){.nav{position:static;backdrop-filter:none}}
+/* steps */
+main{max-width:860px;margin:auto;padding:clamp(16px,3vw,32px) max(5vw,16px) 72px}
+.step{display:grid;grid-template-columns:76px minmax(0,1fr);column-gap:8px;padding:clamp(36px,5vw,56px) 0;border-top:1px solid var(--line)}
+.step:first-child{border-top:0}
+.step>*{grid-column:2}
+.step header{display:contents}
+.num{grid-column:1;grid-row:1/span 30;font:700 44px/1 "Red Hat Display",system-ui,sans-serif;color:var(--mag);font-variant-numeric:tabular-nums;letter-spacing:-.03em;padding-top:2px}
+.step h2{grid-column:2;font-size:clamp(24px,2.8vw,31px);margin-bottom:16px}
+.step p{margin:0 0 14px;max-width:66ch}
+dfn,strong{font-style:normal;font-weight:600}
+.goals{margin:0 0 14px;padding-left:1.3em;max-width:66ch}.goals li{margin:6px 0;padding-left:4px}.goals li::marker{color:var(--mag);font-weight:700}
+.more{display:flex;flex-wrap:wrap;gap:4px 22px;margin:4px 0 0;font-weight:600;font-size:16px}
+.more a{display:inline-flex;align-items:center;gap:6px;min-height:44px}
+.more a::after,a.ext::after{content:"";width:12px;height:12px;flex:none;background:currentColor;-webkit-mask:var(--out) center/contain no-repeat;mask:var(--out) center/contain no-repeat}
+a.ext::after{display:inline-block;margin-left:4px}
+.q{margin-top:24px;background:var(--soft);border-radius:14px;padding:clamp(18px,3vw,26px)}
+.q h3{font-size:17px;margin-bottom:14px;color:var(--mute)}
+.q fieldset{border:0;margin:0;padding:0;min-inline-size:0}.q fieldset+fieldset{margin-top:22px;padding-top:20px;border-top:1px solid var(--line)}
+.q legend{font-weight:600;margin-bottom:12px;padding:0;overflow-wrap:anywhere}
+.opts{display:grid;gap:8px}
+.opts label{display:flex;gap:12px;align-items:center;min-height:48px;padding:10px 16px;background:var(--bg);border:1.5px solid var(--line);border-radius:10px;cursor:pointer;transition:border-color .15s}
+.opts label:hover{border-color:light-dark(#9aa6c4,#3d5089)}
+.opts input{width:20px;height:20px;accent-color:var(--blue);flex:none;margin:0}
+.opts label:has(input:focus-visible){outline:2.5px solid var(--mag);outline-offset:2px}
+.opts input:focus-visible{outline:0}
+.opts label.ok{border-color:var(--ok);background:light-dark(#e7f6ee,#0c2b22)}
+.opts label.no{border-color:var(--bad);background:light-dark(#fdedf2,#351325)}
+.fb{margin:10px 0 0;font-weight:500}.fb:empty{display:none}
+.fb.ok{color:var(--ok)}.fb.no{color:var(--bad)}
+.mark{justify-self:start;display:inline-flex;align-items:center;gap:8px;margin-top:22px;min-height:44px;padding:0 16px;border:1.5px solid var(--line);border-radius:10px;background:none;color:var(--ink);font:600 15px "Red Hat Text",system-ui,sans-serif;cursor:pointer;transition:border-color .15s}
+.mark:hover{border-color:light-dark(#9aa6c4,#3d5089)}
+.mark::before{content:"";width:16px;height:16px;flex:none;border:1.5px solid currentColor;border-radius:4px}
+.mark[aria-pressed=true]{border-color:var(--ok);background:light-dark(#e7f6ee,#0c2b22);color:var(--ok)}
+.mark[aria-pressed=true]::before{border:0;background:currentColor;-webkit-mask:var(--tick) center/contain no-repeat;mask:var(--tick) center/contain no-repeat}
+.task{border:1px solid var(--line);border-radius:14px;padding:18px 22px;margin:8px 0 14px}
+.task p:last-child,.task ol:last-child{margin-bottom:0}
+ol.do{margin:4px 0 0;padding-left:1.3em}ol.do li{margin:6px 0;padding-left:4px}
+dl.kinds{margin:0 0 14px;max-width:66ch}
+dl.kinds div{padding:10px 0;border-bottom:1px solid var(--line)}dl.kinds div:last-child{border-bottom:0}
+dl.kinds dt{font-weight:600}dl.kinds dd{margin:2px 0 0;color:var(--mute)}
+footer{max-width:860px;margin:auto;color:var(--mute);font-size:14px;padding:28px max(5vw,16px) 48px;border-top:1px solid var(--line)}
+@media(max-width:760px){.top .wrap{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){
+  .step{grid-template-columns:minmax(0,1fr)}.step>*,.step h2{grid-column:1}
+  .num{grid-row:auto;font-size:32px;margin-bottom:6px}
+  .task{padding:16px 18px}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.opts label,.mark{transition:none}}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="bar-top"><button type="button" class="theme" id="theme" data-now="light"><svg class="i-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></svg><svg class="i-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg><span>Temă întunecată</span></button></div>
+  <div class="wrap">
+    <div>
+      <h1>Drepturi de autor și siguranța pe Internet</h1>
+      <p class="lead">Cine este autorul unei opere, ce îi permite o licență, cum citezi corect o sursă de pe Internet și cum te protejezi online. Parcurge pașii în ordine; la fiecare întrebare afli imediat dacă ai răspuns corect.</p>
+      <p class="score"><span aria-live="polite"><b id="sc">0 / 0</b>răspunsuri corecte până acum</span> <button type="button" id="reset" hidden>Ia-o de la capăt</button></p>
+    </div>
+    <figure class="win" aria-label="Fereastră de browser cu articolul Drept de autor de pe Wikipedia și citarea lui împărțită în autor, titlu, sursă, licență și data accesării">
+      <div class="tabs"><div class="dots"><i></i><i></i><i></i></div><div class="tab">Lecția 12 · Drept de autor</div></div>
+      <div class="bar"><div class="addr"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="3" y="7" width="10" height="7" rx="1.5"/><path d="M5.5 7V5a2.5 2.5 0 0 1 5 0v2"/></svg><span>https://ro.wikipedia.org/wiki/Drept_de_autor</span></div></div>
+      <div class="page"><p class="ph">Drept de autor</p><p>Dreptul pe care îl are <a href="#pasul-1">autorul</a> asupra operei sale. O operă se folosește pe baza unei <a href="#pasul-3">licențe</a>, iar orice preluare se face <a href="#pasul-5">cu citarea sursei</a>.</p></div>
+      <div class="cite"><p class="cap">Cum citezi corect această pagină:</p>
+        <div class="chips">
+          <span class="p"><em>Contributori Wikipedia</em><small>autor</small></span>
+          <span class="s"><em>„Drept de autor”</em><small>titlu</small></span>
+          <span class="d"><em>ro.wikipedia.org/wiki/Drept_de_autor</em><small>sursă (link)</small></span>
+          <span class="t"><em>CC BY-SA 4.0</em><small>licență</small></span>
+          <span class="c"><em>accesat 14.12.2026</em><small>data accesării</small></span>
+        </div>
+      </div>
+    </figure>
+  </div>
+</header>
+
+<nav class="nav" aria-label="Pașii lecției"><div class="scroll" id="nav"></div></nav>
+
+<main id="steps">
+  <article class="step" id="introducere"><header><h2>Ce vei învăța</h2></header>
+    <p>Astăzi învățăm despre <strong>drepturile de autor</strong> și despre aspecte care privesc <strong>siguranța pe Internet</strong>.</p>
+    <ol class="goals"><li>Înțelegerea conceptului de autor.</li><li>Identificarea tipurilor de licențe de utilizare.</li><li>Prezentarea drepturilor de autor și a modului de citare a resurselor de pe Internet.</li><li>Definirea netichetei și a agresiunii pe Internet.</li></ol>
+  </article>
+
+  <article class="step" id="pasul-1"><header><span class="num">1</span><h2>Autorul</h2></header>
+    <p>Informațiile disponibile pe Internet nu au toate un caracter public. Prin urmare, înainte de a le folosi în diverse scopuri, trebuie să te asiguri că nu încalci <strong>drepturile de autor</strong> (copyright).</p>
+    <p><dfn>Autor</dfn> poate fi considerată o persoană fizică, persoana care, prin efort creativ, a realizat un produs cultural, artistic, științific etc.</p>
+    <div class="more"><a href="https://ro.wikipedia.org/wiki/Autor">Autor pe Wikipedia</a></div>
+    <div class="q" data-q='[{"t":"În vederea recunoașterii proprietății intelectuale a autorului asupra creațiilor sale, există posibilitatea înregistrării noului produs?","o":["Da","Nu"],"a":0,"e":"Dreptul de autor apare odată cu crearea operei, dar autorul își poate înregistra opera, ca dovadă că îi aparține."}]'></div>
+  </article>
+
+  <article class="step" id="pasul-2"><header><span class="num">2</span><h2>Drepturile de autor</h2></header>
+    <p><dfn>Drepturile de autor</dfn> (copyright) reprezintă dreptul acordat autorului de a-și folosi opera așa cum dorește. Autorul își poate exploata opera în vederea obținerii de profit și poate decide să o vândă sau să o închirieze.</p>
+    <p>În România, drepturile de autor sunt protejate prin lege, iar instituția care se ocupă de ele este Oficiul Român pentru Drepturile de Autor (ORDA).</p>
+    <div class="more"><a href="https://ro.wikipedia.org/wiki/Drept_de_autor">Drept de autor pe Wikipedia</a><a href="https://www.orda.ro/">Oficiul Român pentru Drepturile de Autor</a></div>
+    <div class="q" data-q='[{"t":"Având în vedere drepturile de autor, autorul își poate exploata opera în vederea obținerii de profit?","o":["Da","Nu"],"a":0,"e":"Autorul își poate vinde sau închiria opera, deci poate obține profit din ea."}]'></div>
+  </article>
+
+  <article class="step" id="pasul-3"><header><span class="num">3</span><h2>Licența de utilizare</h2></header>
+    <p><dfn>Licența</dfn> este contractul dintre proprietarul dreptului de autor și cel care utilizează produsul protejat prin legea dreptului de autor. Licența îi dă utilizatorului dreptul de a folosi produsul.</p>
+    <p>Licența nu îl face pe utilizator proprietarul produsului. De aceea, ea <strong>nu poate fi revândută și nici cedată altcuiva</strong> fără acordul titularului dreptului de autor.</p>
+    <div class="more"><a href="https://ro.wikipedia.org/wiki/Licen%C8%9B%C4%83_software">Licență software pe Wikipedia</a><a href="https://ro.wikipedia.org/wiki/Creative_Commons">Licențele Creative Commons</a></div>
+    <div class="q" data-q='[{"t":"Care dintre afirmațiile de mai jos este falsă?","o":["Licența nu poate fi revândută","Licența poate fi cedată altcuiva"],"a":1,"e":"Licența dă doar dreptul de folosire; nu poate fi cedată altcuiva fără acordul titularului."}]'></div>
+  </article>
+
+  <article class="step" id="pasul-4"><header><span class="num">4</span><h2>Tipuri de programe</h2></header>
+    <p>Produsele informatice (aplicații, programe), în funcție de legea dreptului de autor, se pot încadra în următoarele categorii:</p>
+    <dl class="kinds">
+      <div><dt>Gratuite (freeware)</dt><dd>Se pot folosi fără plată, dar autorul își păstrează drepturile asupra lor.</dd></div>
+      <div><dt>De probă (shareware)</dt><dd>Se pot încerca gratuit o perioadă sau cu funcții limitate; pentru folosirea în continuare trebuie cumpărate.</dd></div>
+      <div><dt>Cu plată (retail software)</dt><dd>Sunt înregistrate și pot fi folosite numai după ce au fost cumpărate.</dd></div>
+      <div><dt>Neînregistrate (public domain software)</dt><dd>Nu sunt protejate de drepturi de autor și pot fi folosite liber.</dd></div>
+    </dl>
+    <div class="more"><a href="https://ro.wikipedia.org/wiki/Freeware">Freeware</a><a href="https://ro.wikipedia.org/wiki/Shareware">Shareware</a><a href="https://ro.wikipedia.org/wiki/Domeniu_public">Domeniu public</a></div>
+    <div class="q" data-q='[{"t":"Ce tip de aplicații sunt înregistrate și pot fi folosite ulterior numai după ce au fost cumpărate?","o":["Retail software","Public domain software","Shareware"],"a":0,"e":"Programele retail sunt cu plată: le folosești după ce le cumperi."}]'></div>
+  </article>
+
+  <article class="step" id="pasul-5"><header><span class="num">5</span><h2>Citarea surselor de pe Internet</h2></header>
+    <p>Preluarea unor creații sau a unor fragmente din creațiile altor autori se face doar dacă precizezi cine este autorul și inserezi un link spre pagina din care au fost preluate. Folosirea creațiilor care nu ne aparțin fără a preciza cine este autorul se numește <dfn>plagiat</dfn>.</p>
+    <p>O citare corectă conține <strong>elementele bibliografice</strong>:</p>
+    <ol class="goals"><li><strong>Autorul</strong> (autorii).</li><li><strong>Titlul</strong>.</li><li><strong>Datele de publicare</strong>: loc, editură, an.</li><li><strong>Localizarea</strong>: pagina sau adresa web.</li></ol>
+    <div class="task"><p><strong>Exemplu.</strong> Citarea articolului din fereastra de browser de sus:</p>
+    <p>Contributori Wikipedia, „Drept de autor”, <em>Wikipedia, enciclopedia liberă</em>, licență CC BY-SA 4.0, <code>https://ro.wikipedia.org/wiki/Drept_de_autor</code>, accesat la 14 decembrie 2026.</p>
+    <p>La paginile web se adaugă și <strong>data accesării</strong>, pentru că pagina se poate schimba în timp.</p></div>
+    <div class="more"><a href="https://ro.wikipedia.org/wiki/Plagiat">Plagiat pe Wikipedia</a><a href="https://ro.wikipedia.org/wiki/Bibliografie">Bibliografie pe Wikipedia</a></div>
+    <div class="q" data-q='[{"t":"Atunci când utilizăm creațiile altor persoane, trebuie să menționăm neapărat sursa din care am preluat sau citat?","o":["Da","Nu"],"a":0,"e":"Fără menționarea autorului și a sursei, preluarea este plagiat."}]'></div>
+  </article>
+
+  <article class="step" id="pasul-6"><header><span class="num">6</span><h2>Code.org pentru educație</h2></header>
+    <p>Rezolvă exercițiile de la 1 până la 10 din tutorialul <a class="ext" href="https://studio.code.org/s/frozen/lessons/1/levels/1">Code with Anna and Elsa</a> de pe Code.org. Programezi cu blocuri, iar personajele desenează pe gheață. Nu ai nevoie de cont.</p>
+    <div class="q" data-q='[{"t":"Pentru exercițiul 3, care este valoarea numărului de grade din cadrul blocului TURN RIGHT BY …?","o":["90","100","120"],"a":0,"e":"La exercițiul 3 desenezi un pătrat, deci fiecare colț are 90 de grade."}]'></div>
+  </article>
+
+  <article class="step" id="pasul-7"><header><span class="num">7</span><h2>Neticheta și agresiunea pe Internet</h2></header>
+    <p><dfn>Neticheta</dfn> reprezintă conduita în comunicarea prin Internet: un set de norme de etică sau convenții specifice comunicării în mediul Internet.</p>
+    <p><dfn>Agresiunea pe Internet</dfn> (cyberbullying) este folosirea tehnologiilor informației și comunicațiilor cu scopul de a ataca în mod deliberat și repetat un individ sau un grup de persoane.</p>
+    <div class="more"><a href="https://ro.wikipedia.org/wiki/Netichet%C4%83">Netichetă pe Wikipedia</a><a href="https://ro.wikipedia.org/wiki/Cyberbullying">Cyberbullying pe Wikipedia</a><a href="https://oradenet.ro/">Ora de Net</a></div>
+    <div class="q" data-q='[{"t":"Se consideră agresiune și trimiterea repetată de mesaje electronice nedorite?","o":["Da","Nu"],"a":0,"e":"Mesajele nedorite trimise în mod deliberat și repetat sunt o formă de agresiune pe Internet."}]'></div>
+  </article>
+
+  <article class="step" id="pasul-8"><header><span class="num">8</span><h2>Reguli de siguranță și comunicare pe Internet</h2></header>
+    <p>Internetul este parte din viața noastră de zi cu zi, fie că socializăm cu prietenii, facem temele, ascultăm muzică sau urmărim vloggerul preferat. Ceea ce publicăm online, sau ceea ce publică alții pe Internet despre noi, contribuie la reputația noastră pentru tot restul vieții.</p>
+    <ol class="goals"><li>Nu da clic pe linkuri suspecte.</li><li>Nu descărca programe sau fișiere din surse necunoscute sau suspecte.</li><li>Nu transmite informații confidențiale sau personale.</li></ol>
+    <div class="more"><a href="https://oradenet.ro/resurse">Resurse Ora de Net</a></div>
+    <div class="q" data-q='[{"t":"Care dintre afirmațiile de mai jos este falsă?","o":["Poți șterge definitiv unele lucruri la alegere din ceea ce ai postat tu pe Internet.","Oricine poate salva și publica mai departe ceea ce ai postat tu pe Internet.","Nu poți controla ceea ce alții vor salva din ceea ce tu ai postat pe Internet."],"a":0,"e":"Ce ai postat poate fi deja salvat sau distribuit de alții, deci nu mai poate fi șters definitiv."}]'></div>
+  </article>
+
+  <article class="step" id="pasul-9"><header><span class="num">9</span><h2>Date personale și siguranța pe Internet</h2></header>
+    <p><dfn>Datele personale</dfn> sunt datele proprii unei persoane, folosite pentru identificarea acesteia, și au un caracter privat. Exemple: numele și prenumele, codul numeric personal, adresa, numărul de telefon.</p>
+    <p>Pentru mai multe exemple de date personale și recomandări privind siguranța pe Internet, consultă sursele de mai jos.</p>
+    <div class="more"><a href="https://ro.wikipedia.org/wiki/Date_personale">Date personale pe Wikipedia</a><a href="https://www.dataprotection.ro/">Autoritatea pentru protecția datelor (ANSPDCP)</a><a href="https://oradenet.ro/">Ora de Net</a></div>
+    <div class="q" data-q='[{"t":"Care dintre următoarele afirmații este falsă?","o":["Nu e bine să oferi persoanelor întâlnite pe Internet informații personale despre tine.","Tot ceea ce citești sau vezi pe Internet este adevărat.","Nu spune parola de la e-mailul tău altor persoane în afara părinților."],"a":1,"e":"Pe Internet circulă și informații false; verifică mereu sursa."}]'></div>
+  </article>
+
+  <article class="step" id="pasul-10"><header><span class="num">10</span><h2>Creează un site despre siguranța pe Internet</h2></header>
+    <p>Folosind <a href="https://sites.google.com">Google Sites</a>, <a href="https://www.wix.com">Wix</a> sau <a href="https://www.imcreator.com">IM Creator</a>, creează un site despre <strong>siguranța pe Internet</strong>. Folosește ce ai învățat în lecție: protejarea datelor personale, neticheta și agresiunea pe Internet.</p>
+    <div class="task"><p>Site-ul are <strong>3 pagini</strong>, fără pagina de introducere, și trebuie să se deschidă prin link fără conectare la vreun cont (verifică într-o fereastră privată).</p>
+    <p>Pe site adaugă o <strong>listă cu sursele folosite</strong>, citate corect: autor, titlu, link și data accesării (vezi <a href="#pasul-5">Pasul 5</a>).</p>
+    <p><strong>Predare:</strong> lipește linkul site-ului în sarcina de lucru <a href="https://online.ase.ro/mod/assign/view.php?id=710632">Lecția 12 - Site siguranța pe Internet</a> de pe online.ase.ro, până duminică, 20 decembrie 2026, ora 23:59.</p></div>
+  </article>
+</main>
+<footer>Informatică economică · Lecția 12 · material de seminar</footer>
+
+<script>
+{
+  const steps=[...document.querySelectorAll('.step')];
+  const nav=document.getElementById('nav');
+  nav.innerHTML=steps.map(s=>`<a href="#${s.id}" data-s="${s.id}">${s.id==='introducere'?'Început':'Pasul '+s.querySelector('.num').textContent}</a>`).join('');
+  let n=0,total=0;const ok=new Set();
+  const sc=document.getElementById('sc');
+  const upd=()=>{sc.textContent=ok.size+' / '+total;document.getElementById('reset').hidden=!Object.keys(saved).length;
+    for(const s of steps){const qs=s.querySelectorAll('fieldset').length;const a=nav.querySelector(`[data-s="${s.id}"]`);a.classList.toggle('done',qs>0?[...s.querySelectorAll('fieldset')].every(f=>ok.has(f.dataset.k)):!!saved['done-'+s.id])}
+    for(const b of document.querySelectorAll('.mark')){const on=!!saved[b.dataset.k];b.setAttribute('aria-pressed',on);b.textContent=on?'Terminat':b.dataset.l}};
+  for(const box of document.querySelectorAll('.q')){
+    const qs=JSON.parse(box.dataset.q);
+    box.innerHTML='<h3>Verifică-te</h3>'+qs.map(q=>{const k='q'+(n++);total++;
+      return `<fieldset data-k="${k}" data-a="${q.a}" data-e="${q.e}"><legend>${q.t}</legend><div class="opts">${q.o.map((o,i)=>`<label><input type="radio" name="${k}" value="${i}">${o}</label>`).join('')}</div><p class="fb" aria-live="polite"></p></fieldset>`}).join('');
+  }
+  const KEY='lectia12-raspunsuri';let saved={};
+  try{saved=JSON.parse(localStorage.getItem(KEY))||{}}catch{}
+  const mark=input=>{
+    const f=input.closest('fieldset');const right=+input.value===+f.dataset.a;
+    f.querySelectorAll('label').forEach(l=>l.classList.remove('ok','no'));
+    input.closest('label').classList.add(right?'ok':'no');
+    const fb=f.querySelector('.fb');fb.className='fb '+(right?'ok':'no');
+    fb.textContent=right?'Corect. '+f.dataset.e:'Nu chiar. Mai încearcă.';
+    right?ok.add(f.dataset.k):ok.delete(f.dataset.k);
+  };
+  for(const s of steps)if(!s.querySelector('.q')){const b=document.createElement('button');b.type='button';b.className='mark';b.dataset.k='done-'+s.id;b.dataset.l=s.id==='introducere'?'Am citit':'Am terminat pasul';s.append(b)}
+  document.addEventListener('click',e=>{const b=e.target.closest('.mark');if(!b)return;
+    if(saved[b.dataset.k])delete saved[b.dataset.k];else saved[b.dataset.k]=1;
+    try{localStorage.setItem(KEY,JSON.stringify(saved))}catch{}upd()});
+  for(const [k,v] of Object.entries(saved)){const i=document.querySelector(`input[name="${k}"][value="${v}"]`);if(i){i.checked=true;mark(i)}}
+  document.addEventListener('change',e=>{
+    if(!e.target.closest('fieldset'))return;
+    mark(e.target);saved[e.target.name]=e.target.value;
+    try{localStorage.setItem(KEY,JSON.stringify(saved))}catch{}
+    upd();
+  });
+  document.getElementById('reset').addEventListener('click',()=>{
+    saved={};ok.clear();try{localStorage.removeItem(KEY)}catch{}
+    document.querySelectorAll('.opts input').forEach(i=>i.checked=false);
+    document.querySelectorAll('.opts label').forEach(l=>l.classList.remove('ok','no'));
+    document.querySelectorAll('.fb').forEach(p=>{p.textContent='';p.className='fb'});
+    upd();
+  });
+  const tb=document.getElementById('theme'),root=document.documentElement,dq=matchMedia('(prefers-color-scheme: dark)');
+  const cur=()=>root.dataset.theme||(dq.matches?'dark':'light');
+  const paint=()=>{const now=cur(),next=now==='dark'?'luminoasă':'întunecată';tb.dataset.now=now;tb.querySelector('span').textContent='Temă '+next;tb.setAttribute('aria-label','Comută pe tema '+next)};
+  tb.addEventListener('click',()=>{const t=cur()==='dark'?'light':'dark';root.dataset.theme=t;try{localStorage.setItem('lectia12-tema',t)}catch{}paint()});
+  dq.addEventListener('change',paint);
+  paint();
+  const io=new IntersectionObserver(es=>{for(const en of es)if(en.isIntersecting){
+    nav.querySelectorAll('a').forEach(a=>a.removeAttribute('aria-current'));
+    const a=nav.querySelector(`[data-s="${en.target.id}"]`);a.setAttribute('aria-current','step');
+    nav.scrollTo({left:a.offsetLeft-nav.clientWidth/2+a.offsetWidth/2,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});
+  }},{rootMargin:'-30% 0px -60% 0px'});
+  steps.forEach(s=>io.observe(s));
+  upd();
+}
+</script>
+</body>
+</html>
